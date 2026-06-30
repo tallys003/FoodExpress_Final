@@ -1,0 +1,21 @@
+datasource db {
+  provider = "postgresql"
+  url      = "postgresql://postgres:senai@localhost:5432/FoodExpress"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Produto {
+  id      Int    @id @default(autoincrement())
+  nome    String
+  preco   Float
+  estoque Int
+}
+
+model ItemCarrinho {
+  id         Int @id @default(autoincrement())
+  produto_id Int
+  quantidade Int
+}
